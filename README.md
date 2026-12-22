@@ -8,7 +8,7 @@ Theme for the [Open Data Portal for the City of Zurich](https://data.stadt-zueri
 
 ## Command
 
-This extension currently provides the following paster commands for cleanups:
+This extension currently provides the following commands for cleanups:
 
 ### Cleanup the datastore database.
 
@@ -17,7 +17,7 @@ This command finds these orphaned tables and deletes its rows to free the space 
 It is meant to be run regularly by a cronjob.
 
 ```bash
-paster --plugin=ckanext-stadtzh-theme stadtzhtheme cleanup_datastore -c /etc/ckan/default/development.ini
+ckan -c /etc/ckan/default/development.ini stadtzhtheme cleanup_datastore
 ```
 
 ### Cleanup the file storage.
@@ -28,7 +28,7 @@ This command finds these orphaned storage files and deletes them along with the 
 It is meant to be run regularly by a cronjob.
 
 ```bash
-paster --plugin=ckanext-stadtzh-theme stadtzhtheme cleanup_filestore -c /etc/ckan/default/development.ini
+ckan -c /etc/ckan/default/development.ini stadtzhtheme cleanup_filestore
 ```
 
 ## Logic for Autosuggestion
