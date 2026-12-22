@@ -224,6 +224,7 @@ class IFacetPlugin(plugins.SingletonPlugin):
         return facets_dict
 
 
+@tk.blanket.config_declarations
 class StadtzhThemePlugin(
     plugins.SingletonPlugin, tk.DefaultDatasetForm, DefaultTranslation
 ):
@@ -681,9 +682,13 @@ class StadtzhThemePlugin(
         # get the dataset via API, as the pkg_dict does not contain all fields
         dataset = tk.get_action("package_show")(context, {"id": pkg_dict["id"]})
 
-        # Make sure resource views are created before showing a dataset
+        # Make sure resource views are created before showing a dataset.
+        # CKAN 2.12 creates DataStore-backed views only when this flag is set.
         tk.get_action("package_create_default_resource_views")(
             context, {"package": dataset}
+        )
+        tk.get_action("package_create_default_resource_views")(
+            context, {"package": dataset, "create_datastore_views": True}
         )
         self._replace_resource_download_urls(pkg_dict["resources"], pkg_dict["name"])
 
@@ -736,6 +741,14 @@ class StadtzhThemePlugin(
             {
                 "resource": resource_dict,
                 "package": dataset_dict,
+            },
+        )
+        tk.get_action("resource_create_default_resource_views")(
+            context,
+            {
+                "resource": resource_dict,
+                "package": dataset_dict,
+                "create_datastore_views": True,
             },
         )
 

@@ -120,23 +120,23 @@ msgid ""
 "finished processing the data yet"
 msgstr ""
 
-#: ckanext/stadtzhtheme/templates/package/search.html:11
+#: ckanext/stadtzhtheme/templates/package/snippets/search_results.html:11
 msgid "Relevance"
 msgstr ""
 
-#: ckanext/stadtzhtheme/templates/package/search.html:12
+#: ckanext/stadtzhtheme/templates/package/snippets/search_results.html:12
 msgid "Name Ascending"
 msgstr ""
 
-#: ckanext/stadtzhtheme/templates/package/search.html:13
+#: ckanext/stadtzhtheme/templates/package/snippets/search_results.html:13
 msgid "Name Descending"
 msgstr ""
 
-#: ckanext/stadtzhtheme/templates/package/search.html:14
+#: ckanext/stadtzhtheme/templates/package/snippets/search_results.html:14
 msgid "Last Modified"
 msgstr ""
 
-#: ckanext/stadtzhtheme/templates/package/search.html:15
+#: ckanext/stadtzhtheme/templates/package/snippets/search_results.html:15
 #: ckanext/stadtzhtheme/templates/snippets/package_item.html:40
 msgid "Popular"
 msgstr ""
