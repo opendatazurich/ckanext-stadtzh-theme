@@ -681,7 +681,8 @@ class StadtzhThemePlugin(
         dataset = tk.get_action("package_show")(context, {"id": pkg_dict["id"]})
 
         # Make sure resource views are created before showing a dataset.
-        # CKAN 2.12 creates DataStore-backed views only when this flag is set.
+        # Without create_datastore_views CKAN only creates views that don't
+        # need the DataStore, and with it only the ones that do, so call both.
         tk.get_action("package_create_default_resource_views")(
             context, {"package": dataset}
         )
