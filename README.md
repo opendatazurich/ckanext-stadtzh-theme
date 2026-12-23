@@ -8,7 +8,8 @@ Theme for the [Open Data Portal for the City of Zurich](https://data.stadt-zueri
 
 ## Command
 
-This extension currently provides the following commands for cleanups:
+This extension currently provides the following command for cleanups. Orphaned resource files are cleaned up by
+`ckan ogdch cleanup_filestore_orphans` from [ckanext-ogdchcommands](https://github.com/opendata-swiss/ckanext-ogdchcommands).
 
 ### Cleanup the datastore database.
 
@@ -18,17 +19,6 @@ It is meant to be run regularly by a cronjob.
 
 ```bash
 ckan -c /etc/ckan/default/development.ini stadtzhtheme cleanup_datastore
-```
-
-### Cleanup the file storage.
-
-[CKAN currently does not cleanup file storage](https://github.com/ckan/ckan/issues/5446) 
-when the corresponding resource is deleted.
-This command finds these orphaned storage files and deletes them along with the orphaned storage directories.
-It is meant to be run regularly by a cronjob.
-
-```bash
-ckan -c /etc/ckan/default/development.ini stadtzhtheme cleanup_filestore
 ```
 
 ## Logic for Autosuggestion
