@@ -450,6 +450,46 @@ msgstr[1] ""
 msgid "No organizations found"
 msgstr ""
 
+#: ckanext/stadtzhtheme/templates/snippets/search_result_text.html:33
+msgid "{number} harvest source found for \"{query}\""
+msgid_plural "{number} harvest sources found for \"{query}\""
+msgstr[0] ""
+msgstr[1] ""
+
+#: ckanext/stadtzhtheme/templates/snippets/search_result_text.html:34
+msgid "No harvest sources found for \"{query}\""
+msgstr ""
+
+#: ckanext/stadtzhtheme/templates/snippets/search_result_text.html:35
+msgid "{number} harvest source found"
+msgid_plural "{number} harvest sources found"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ckanext/stadtzhtheme/templates/snippets/search_result_text.html:36
+msgid "No harvest sources found"
+msgstr ""
+
+#: ckanext/stadtzhtheme/templates/snippets/search_result_text.html:39
+msgid "{number} result found for \"{query}\""
+msgid_plural "{number} results found for \"{query}\""
+msgstr[0] ""
+msgstr[1] ""
+
+#: ckanext/stadtzhtheme/templates/snippets/search_result_text.html:40
+msgid "No results found for \"{query}\""
+msgstr ""
+
+#: ckanext/stadtzhtheme/templates/snippets/search_result_text.html:41
+msgid "{number} result found"
+msgid_plural "{number} results found"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ckanext/stadtzhtheme/templates/snippets/search_result_text.html:42
+msgid "No results found"
+msgstr ""
+
 #: ckanext/stadtzhtheme/templates/user/new_user_form.html:5
 #: ckanext/stadtzhtheme/templates/user/snippets/login_form.html:20
 msgid "Username"

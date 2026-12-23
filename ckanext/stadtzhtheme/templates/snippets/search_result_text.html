@@ -29,18 +29,17 @@ Example:
   {% set text_no_query = ungettext('{number} organization found', '{number} organizations found', count) %}
   {% set text_no_query_none = _('No organizations found') %}
 
-{% else %}
-  {% set text_query_singular = '{number} ' + type + ' found for "{query}"' %}
-  {% set text_query_plural = '{number} ' + type + 's found for "{query}"' %}
-  {% set text_query_none_plural = 'No ' + type + 's found for "{query}"' %}
-  {% set text_no_query_singular = '{number} ' + type + ' found' %}
-  {% set text_no_query_plural = '{number} ' + type + 's found' %}
-  {% set text_no_query_none_plural = 'No ' + type + 's found' %}
+{% elif type == 'harvest' %}
+  {% set text_query = ungettext('{number} harvest source found for "{query}"', '{number} harvest sources found for "{query}"', count) %}
+  {% set text_query_none = _('No harvest sources found for "{query}"') %}
+  {% set text_no_query = ungettext('{number} harvest source found', '{number} harvest sources found', count) %}
+  {% set text_no_query_none = _('No harvest sources found') %}
 
-  {% set text_query = ungettext(text_query_singular, text_query_plural, count) %}
-  {% set text_query_none = _(text_query_none_plural) %}
-  {% set text_no_query = ungettext(text_no_query_singular, text_no_query_plural, count) %}
-  {% set text_no_query_none = _(text_no_query_none_plural) %}
+{% else %}
+  {% set text_query = ungettext('{number} result found for "{query}"', '{number} results found for "{query}"', count) %}
+  {% set text_query_none = _('No results found for "{query}"') %}
+  {% set text_no_query = ungettext('{number} result found', '{number} results found', count) %}
+  {% set text_no_query_none = _('No results found') %}
 {%- endif -%}
 
 {% if query %}
