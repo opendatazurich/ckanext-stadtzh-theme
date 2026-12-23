@@ -18,7 +18,6 @@ from validate_email import validate_email
 import ckanext.xloader.interfaces as xi
 from ckanext.stadtzhtheme import logic as ogdzh_logic
 from ckanext.stadtzhtheme.blueprints import ogdzh_dataset
-from ckanext.stadtzhtheme.commands import get_commands
 
 log = logging.getLogger(__name__)
 
@@ -228,7 +227,6 @@ class IFacetPlugin(plugins.SingletonPlugin):
 class StadtzhThemePlugin(
     plugins.SingletonPlugin, tk.DefaultDatasetForm, DefaultTranslation
 ):
-    plugins.implements(plugins.IClick)
     plugins.implements(plugins.IConfigurer, inherit=False)
     plugins.implements(plugins.IDatasetForm, inherit=False)
     plugins.implements(plugins.ITranslation, inherit=False)
@@ -823,8 +821,3 @@ class StadtzhThemePlugin(
         dataset_slug = dataset.get("name")
         self._set_resource_filename(resource)
         self._set_markdown_snippet_text(resource, dataset_slug)
-
-    # IClick
-
-    def get_commands(self):
-        return get_commands()

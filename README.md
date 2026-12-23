@@ -6,20 +6,11 @@ ckanext-stadtzh-theme
 
 Theme for the [Open Data Portal for the City of Zurich](https://data.stadt-zuerich.ch/).
 
-## Command
+## Cleanup commands
 
-This extension currently provides the following command for cleanups. Orphaned resource files are cleaned up by
-`ckan ogdch cleanup_filestore_orphans` from [ckanext-ogdchcommands](https://github.com/opendata-swiss/ckanext-ogdchcommands).
-
-### Cleanup the datastore database.
-
-[Datastore currently does not delete tables](https://github.com/ckan/ckan/issues/3422) when the corresponding resource is deleted.
-This command finds these orphaned tables and deletes its rows to free the space in the database.
-It is meant to be run regularly by a cronjob.
-
-```bash
-ckan -c /etc/ckan/default/development.ini stadtzhtheme cleanup_datastore
-```
+The cleanup commands for orphaned DataStore tables and resource files are provided by
+[ckanext-ogdchcommands](https://github.com/opendata-swiss/ckanext-ogdchcommands): `ckan ogdch cleanup_datastore` and
+`ckan ogdch cleanup_filestore_orphans`.
 
 ## Logic for Autosuggestion
 
