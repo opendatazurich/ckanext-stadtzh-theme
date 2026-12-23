@@ -28,6 +28,18 @@ Example:
   {% set text_query_none = _('No organizations found for "{query}"') %}
   {% set text_no_query = ungettext('{number} organization found', '{number} organizations found', count) %}
   {% set text_no_query_none = _('No organizations found') %}
+
+{% elif type == 'harvest' %}
+  {% set text_query = ungettext('{number} harvest source found for "{query}"', '{number} harvest sources found for "{query}"', count) %}
+  {% set text_query_none = _('No harvest sources found for "{query}"') %}
+  {% set text_no_query = ungettext('{number} harvest source found', '{number} harvest sources found', count) %}
+  {% set text_no_query_none = _('No harvest sources found') %}
+
+{% else %}
+  {% set text_query = ungettext('{number} result found for "{query}"', '{number} results found for "{query}"', count) %}
+  {% set text_query_none = _('No results found for "{query}"') %}
+  {% set text_no_query = ungettext('{number} result found', '{number} results found', count) %}
+  {% set text_no_query_none = _('No results found') %}
 {%- endif -%}
 
 {% if query %}

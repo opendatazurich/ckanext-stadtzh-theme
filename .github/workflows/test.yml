@@ -19,7 +19,7 @@ jobs:
     needs: lint
     strategy:
       matrix:
-        ckan-version: ["2.11"]
+        ckan-version: ["2.12"]
       fail-fast: false
 
     name: CKAN ${{ matrix.ckan-version }}
@@ -40,7 +40,7 @@ jobs:
           - 5432:5432
         options: --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5
       redis:
-          image: redis:3
+          image: redis:7
     env:
       CKAN_SQLALCHEMY_URL: postgresql://ckan_default:pass@postgres/ckan_test
       CKAN_DATASTORE_WRITE_URL: postgresql://datastore_write:pass@postgres/datastore_test
@@ -61,7 +61,8 @@ jobs:
         pip install -e git+https://github.com/ckan/ckanext-harvest.git#egg=ckanext-harvest && \
         pip install -e git+https://github.com/ckan/ckanext-xloader.git#egg=ckanext-xloader && \
         pip install -e git+https://github.com/ckan/ckanext-showcase.git#egg=ckanext-showcase && \
-        pip install -e git+https://github.com/ckan/ckanext-dcat.git#egg=ckanext-dcat
+        pip install -e git+https://github.com/ckan/ckanext-dcat.git#egg=ckanext-dcat && \
+        pip install -r https://raw.githubusercontent.com/ckan/ckanext-dcat/master/requirements.txt
     - name: Adjust test.ini
       run: |
         # Replace default path to CKAN core config file with the one on the container

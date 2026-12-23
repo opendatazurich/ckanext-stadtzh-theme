@@ -18,7 +18,6 @@ from validate_email import validate_email
 import ckanext.xloader.interfaces as xi
 from ckanext.stadtzhtheme import logic as ogdzh_logic
 from ckanext.stadtzhtheme.blueprints import ogdzh_dataset
-from ckanext.stadtzhtheme.commands import get_commands
 
 log = logging.getLogger(__name__)
 
@@ -224,10 +223,10 @@ class IFacetPlugin(plugins.SingletonPlugin):
         return facets_dict
 
 
+@tk.blanket.config_declarations
 class StadtzhThemePlugin(
     plugins.SingletonPlugin, tk.DefaultDatasetForm, DefaultTranslation
 ):
-    plugins.implements(plugins.IClick)
     plugins.implements(plugins.IConfigurer, inherit=False)
     plugins.implements(plugins.IDatasetForm, inherit=False)
     plugins.implements(plugins.ITranslation, inherit=False)
@@ -681,9 +680,14 @@ class StadtzhThemePlugin(
         # get the dataset via API, as the pkg_dict does not contain all fields
         dataset = tk.get_action("package_show")(context, {"id": pkg_dict["id"]})
 
-        # Make sure resource views are created before showing a dataset
+        # Make sure resource views are created before showing a dataset.
+        # Without create_datastore_views CKAN only creates views that don't
+        # need the DataStore, and with it only the ones that do, so call both.
         tk.get_action("package_create_default_resource_views")(
             context, {"package": dataset}
+        )
+        tk.get_action("package_create_default_resource_views")(
+            context, {"package": dataset, "create_datastore_views": True}
         )
         self._replace_resource_download_urls(pkg_dict["resources"], pkg_dict["name"])
 
@@ -736,6 +740,14 @@ class StadtzhThemePlugin(
             {
                 "resource": resource_dict,
                 "package": dataset_dict,
+            },
+        )
+        tk.get_action("resource_create_default_resource_views")(
+            context,
+            {
+                "resource": resource_dict,
+                "package": dataset_dict,
+                "create_datastore_views": True,
             },
         )
 
@@ -810,8 +822,3 @@ class StadtzhThemePlugin(
         dataset_slug = dataset.get("name")
         self._set_resource_filename(resource)
         self._set_markdown_snippet_text(resource, dataset_slug)
-
-    # IClick
-
-    def get_commands(self):
-        return get_commands()

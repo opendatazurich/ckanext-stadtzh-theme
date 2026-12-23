@@ -1,0 +1,38 @@
+version: 1
+groups:
+  - annotation: ckanext-stadtzh-theme
+    options:
+      - key: ckan.upload.showcase.types
+        type: list
+        default: image
+        example: image
+        description: |
+          File types allowed for showcase image uploads on CKAN 2.12.
+      - key: ckan.upload.showcase.mimetypes
+        type: list
+        default: image/png image/gif image/jpeg
+        example: image/png
+        description: |
+          MIME types allowed for showcase image uploads on CKAN 2.12.
+      - key: ckan.upload.showcase_image.types
+        type: list
+        default: image
+        example: image
+        description: |
+          File types allowed for images uploaded in the showcase editor.
+      - key: ckan.upload.showcase_image.mimetypes
+        type: list
+        default: image/png image/gif image/jpeg
+        example: image/png
+        description: |
+          MIME types allowed for images uploaded in the showcase editor.
+      - key: ckan.files.default_storages.showcase_image
+        default: showcase_image
+        description: |
+          Storage name looked up by CKAN 2.12 for showcase editor image
+          uploads. If no storage with this name is configured, uploads use
+          the classic uploader and storage/uploads/showcase_image.
+      - key: ckanext.showcase.editor
+        default: ckeditor
+        description: |
+          Editor used by the showcase create and edit forms.

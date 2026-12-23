@@ -120,23 +120,23 @@ msgid ""
 "finished processing the data yet"
 msgstr ""
 
-#: ckanext/stadtzhtheme/templates/package/search.html:11
+#: ckanext/stadtzhtheme/templates/package/snippets/search_results.html:11
 msgid "Relevance"
 msgstr ""
 
-#: ckanext/stadtzhtheme/templates/package/search.html:12
+#: ckanext/stadtzhtheme/templates/package/snippets/search_results.html:12
 msgid "Name Ascending"
 msgstr ""
 
-#: ckanext/stadtzhtheme/templates/package/search.html:13
+#: ckanext/stadtzhtheme/templates/package/snippets/search_results.html:13
 msgid "Name Descending"
 msgstr ""
 
-#: ckanext/stadtzhtheme/templates/package/search.html:14
+#: ckanext/stadtzhtheme/templates/package/snippets/search_results.html:14
 msgid "Last Modified"
 msgstr ""
 
-#: ckanext/stadtzhtheme/templates/package/search.html:15
+#: ckanext/stadtzhtheme/templates/package/snippets/search_results.html:15
 #: ckanext/stadtzhtheme/templates/snippets/package_item.html:40
 msgid "Popular"
 msgstr ""
@@ -448,6 +448,46 @@ msgstr[1] ""
 
 #: ckanext/stadtzhtheme/templates/snippets/search_result_text.html:30
 msgid "No organizations found"
+msgstr ""
+
+#: ckanext/stadtzhtheme/templates/snippets/search_result_text.html:33
+msgid "{number} harvest source found for \"{query}\""
+msgid_plural "{number} harvest sources found for \"{query}\""
+msgstr[0] ""
+msgstr[1] ""
+
+#: ckanext/stadtzhtheme/templates/snippets/search_result_text.html:34
+msgid "No harvest sources found for \"{query}\""
+msgstr ""
+
+#: ckanext/stadtzhtheme/templates/snippets/search_result_text.html:35
+msgid "{number} harvest source found"
+msgid_plural "{number} harvest sources found"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ckanext/stadtzhtheme/templates/snippets/search_result_text.html:36
+msgid "No harvest sources found"
+msgstr ""
+
+#: ckanext/stadtzhtheme/templates/snippets/search_result_text.html:39
+msgid "{number} result found for \"{query}\""
+msgid_plural "{number} results found for \"{query}\""
+msgstr[0] ""
+msgstr[1] ""
+
+#: ckanext/stadtzhtheme/templates/snippets/search_result_text.html:40
+msgid "No results found for \"{query}\""
+msgstr ""
+
+#: ckanext/stadtzhtheme/templates/snippets/search_result_text.html:41
+msgid "{number} result found"
+msgid_plural "{number} results found"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ckanext/stadtzhtheme/templates/snippets/search_result_text.html:42
+msgid "No results found"
 msgstr ""
 
 #: ckanext/stadtzhtheme/templates/user/new_user_form.html:5
